@@ -1,0 +1,140 @@
+{
+  "TCLP_original_derby-10.3.1.4_seed033": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "derby-10.3.1.4"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 67,
+    "base_seed": 33,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  },
+  "TCLP_original_derby-10.5.1.1_seed000": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "derby-10.5.1.1"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 100,
+    "base_seed": 0,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  },
+  "TCLP_original_groovy-1_5_7_seed001": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "groovy-1_5_7"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 99,
+    "base_seed": 1,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  },
+  "TCLP_original_groovy-1_6_BETA_1_seed001": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "groovy-1_6_BETA_1"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 99,
+    "base_seed": 1,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  },
+  "TCLP_original_groovy-1_6_BETA_2_seed001": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "groovy-1_6_BETA_2"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 99,
+    "base_seed": 1,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  },
+  "TCLP_original_hbase-0.94.0_seed000": {
+    "data_dir": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\data",
+    "datasets": [
+      "hbase-0.94.0"
+    ],
+    "methods": [
+      "TCLP"
+    ],
+    "Reps": 100,
+    "base_seed": 0,
+    "percentile": 50,
+    "n_estimators": 500,
+    "cv_folds": 10,
+    "tune_mtry": true,
+    "standardize": true,
+    "max_iter": 100,
+    "v_lambda": 1,
+    "aggregation": "median",
+    "bootstrap_seed": "base_seed + zero-based round",
+    "AUC": "binary predicted labels, matching existing demos",
+    "Recall20": "includes first module reaching or exceeding 20% LOC",
+    "MUSDP_label1": "majority vote across independently labeled views"
+  }
+}

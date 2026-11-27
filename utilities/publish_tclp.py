@@ -2,7 +2,6 @@
 import csv
 import json
 import math
-import shutil
 import statistics
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -62,16 +61,12 @@ def publish(result, batch):
         identity=(row['dataset'],row['method'],row['seed'],row.get('reason'))
         if identity not in seen:failures.append(row);seen.add(identity)
     write(result/'failures.jsonl',''.join(json.dumps(r)+'\n' for r in failures))
-    names=['rounds.jsonl','provenance.jsonl','failures.jsonl','successful_rounds.json','Repetitions.csv',*[m+s+'.csv' for m in MEASURES for s in ('','_partial')]]
     manifest_path=result/'merge_manifest.json'
     if manifest_path.exists():
         manifest=json.loads(manifest_path.read_text());manifest['combined_records']=len(canonical)
         manifest['complete_100_round_datasets_by_method']={m:sum(counts[d][m]==100 for d in datasets) for m in methods}
         manifest['live_TCLP_updates']='Additional computed TCLP seeds are recorded in provenance.jsonl'
-        write(manifest_path,json.dumps(manifest,indent=2));names.append('merge_manifest.json')
-    for name in names:
-        destination=result/'all_methods'/name;temporary=destination.with_name(destination.name+'.tmp')
-        shutil.copy2(result/name,temporary);temporary.replace(destination)
+        write(manifest_path,json.dumps(manifest,indent=2))
     status_path=result/'TCLP_resume_status.json'
     status=json.loads(status_path.read_text()) if status_path.exists() else {}
     status.update(updated_at_utc=datetime.now(timezone.utc).isoformat(),total_successful_TCLP_rounds=sum(counts[d]['TCLP'] for d in datasets),remaining_successful_seeds=sum(100-counts[d]['TCLP'] for d in datasets),completed_datasets=sum(counts[d]['TCLP']==100 for d in datasets))

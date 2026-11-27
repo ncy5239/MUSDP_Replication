@@ -1,0 +1,56 @@
+{
+  "archive": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\result\\MUSDP_Group5_Updated_Result.zip",
+  "archive_sha256": "b8ed2f23fc34ec8b6e1d4ce627e87644950e59fa7e241362a2e9bfe8086542e1",
+  "local_rounds_sha256": "69d40f533f5e748b9ec492a9339404f9312d3cfaac2426d25311263a2930af8f",
+  "archive_members_sha256": {
+    "result/AUC.csv": "30fdb79a3d9560c2f3b50b730fac8cf82ff22304622e188deae1e365a6d2fb59",
+    "result/AUC_median_100rounds.csv": "8193f04096933f5f3e56e5a8b25dabe3cc785999b6c7ef3c29e2c775cf7fb1c7",
+    "result/AUC_partial_unverified.csv": "04b2b3678c7de60f9f22a32eb7df9ac03817e3c4a23a7c772483937bafddb112",
+    "result/G_mean.csv": "aab25f6aa51cdf2f9e47e8b220a09a620a7706e2e6400e6bf9fba68c837b404a",
+    "result/G_mean_median_100rounds.csv": "d77220326c28cd5619423a7ee45022185195180a8356b3dcd4eba5cd0b215a9e",
+    "result/G_mean_partial_unverified.csv": "76b78e54b4a23759e53191d70060b679ca6a8bcea311743be4c2d0474fa8e8e9",
+    "result/Popt.csv": "532060e5df654145fb7229bd8e00239028b509044a5d30041e5b5d66d040a44b",
+    "result/Popt_median_100rounds.csv": "8b2c032f63356838508919ed300eed5eda271675b7025d500168d1021ee3f211",
+    "result/Popt_partial_unverified.csv": "001818600614f2577113a22013461658d2c9ad926d8571852c2f729ced360134",
+    "result/README_\u8bf7\u5148\u9605\u8bfb.txt": "1f1ce334c8dd178bb9d085b7b16f30641e57431286c0ec0d1eb48383b2688e95",
+    "result/Recall20.csv": "696b04d9ec4edc486659024d71d3dee888b295c3092cbd2e07c19b578c8afba6",
+    "result/Recall20_median_100rounds.csv": "0c957f5717d1d99cf9afb7d3f9fa6edc552e58d098c04d08f9d95c4b73883539",
+    "result/Recall20_partial_unverified.csv": "95f6c224d2f33d13e194c3e32ecdd4491a6e8c5ef6a445403516e47be5e32951",
+    "result/Repetitions.csv": "364dbf1534bf9a353c45a4d3604cc011970e206f34d796b935bd0e7515249ff6",
+    "result/dataset_completion.json": "23ce989b02e74fbce935cca3066020b980265ca472b6bacb4d1fed7eba3085e6",
+    "result/failures.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "result/rounds.jsonl": "2975e0d9a3047c02a344157d9498c920a114d4ff00ed4d6fda020794b3e93385"
+  },
+  "local_records": 6336,
+  "archive_records": 25203,
+  "overlapping_seeds": 5703,
+  "matching_overlaps": 5491,
+  "conflicting_overlaps": 212,
+  "conflicts_by_method": {
+    "ManualDown": 97,
+    "ManualUp": 115
+  },
+  "combined_records": 26373,
+  "archive_rounds_normalized_to_seed": 16200,
+  "complete_100_round_datasets_by_method": {
+    "ManualUp": 28,
+    "ManualDown": 28,
+    "SC": 28,
+    "CLA": 28,
+    "CLAMI": 28,
+    "TCL": 28,
+    "TCLP": 11,
+    "KMedoids": 28,
+    "MUSDP_label1": 28,
+    "MUSDP_label2": 28
+  },
+  "caveats": [
+    "No source-code, dependency-version, or dataset hashes supplied by the archive.",
+    "ManualUp/ManualDown conflicts affect AUC and G_mean; underlying cause is unverified.",
+    "Archive contains no feature-importance results; local interpretation experiment remains separate."
+  ],
+  "original_local_backup": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\tmp\\results_before_promotion_20261024_150431\\all_methods",
+  "active_results_directory": "C:\\Users\\100969074\\Desktop\\MaintenanceProject\\code\\result\\all_methods",
+  "promotion_note": "Originally promoted to result/ and all_methods/; consolidated into all_methods/ on 2026-11-27.",
+  "live_TCLP_updates": "Additional computed TCLP seeds are recorded in provenance.jsonl"
+}

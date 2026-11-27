@@ -1,7 +1,7 @@
 """Resume the repository's original TCLP defaults over all datasets.
 
-Run from an extracted MUSDP_Replication-main folder (or put this script there):
-    python run_TCLP_original_to_completion.py
+Run from the code directory:
+    python test/run_TCLP_original_to_completion.py
 
 This is a synchronous, locally run program. It never fabricates missing rounds.
 """
@@ -22,9 +22,13 @@ def main():
     repo = args.repo.resolve()
     runner = repo/'test'/'demo_all_methods.py'
     data = repo/'data'
-    result = repo/'result'
+    result = repo/'result'/'all_methods'
+    batches = result/'tclp_batches'
     if not runner.exists() or not data.exists():
         raise SystemExit('Cannot locate repository test/demo_all_methods.py and data/. Supply --repo PATH')
+    if not (result/'settings.json').exists() or not (result/'rounds.jsonl').exists():
+        raise SystemExit('Cannot locate canonical results in '+str(result))
+    batches.mkdir(exist_ok=True)
     dependencies = repo.parent/'.test-deps'
     if dependencies.exists():
         sys.path.insert(0, str(dependencies))
@@ -51,7 +55,7 @@ def main():
             if f.is_file() and f.suffix in ('.csv','.json','.jsonl','.md'):shutil.copy2(f,backup/f.name)
         status(status='running',pid=os.getpid(),backup=str(backup),settings=dict(n_estimators=500,cv_folds=10,tune_mtry=True))
         # Recover successful batch records from earlier interrupted invocations.
-        for batch in sorted(result.glob('TCLP_original_*')):
+        for batch in sorted(batches.glob('TCLP_original_*')):
             if batch.is_dir() and (batch/'rounds.jsonl').exists():publish(result,batch)
         for dataset in datasets:
             successful={int(r['seed']) for r in read_rows(result/'rounds.jsonl') if r['dataset']==dataset and r['method']=='TCLP'}
@@ -63,10 +67,10 @@ def main():
                 if groups and seed==groups[-1][-1]+1:groups[-1].append(seed)
                 else:groups.append([seed])
             for group in groups:
-                output=result/f'TCLP_original_{dataset}_seed{group[0]:03d}'
+                output=batches/f'TCLP_original_{dataset}_seed{group[0]:03d}'
                 suffix=1
                 while output.exists():
-                    output=result/f'TCLP_original_{dataset}_seed{group[0]:03d}_{suffix}';suffix+=1
+                    output=batches/f'TCLP_original_{dataset}_seed{group[0]:03d}_{suffix}';suffix+=1
                 status(dataset=dataset,first_seed=group[0],last_seed=group[-1],batch=str(output))
                 print('RUN',dataset,'seeds',group[0],'through',group[-1],flush=True)
                 module.run_all_methods(data_dir=data,save_path=output,datasets=[dataset],methods=['TCLP'],
