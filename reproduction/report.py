@@ -143,3 +143,30 @@ for metric in secondary:
             matrix.append([row['Dataset'],*values])
         save('group_'+metric,reader.fieldnames,matrix)
 print('Verified four group matrices against saved rounds.')
+
+# The historical importance study averaged round statistics. The newer
+# compare_importance utility summarizes medians and answers a different question.
+from statistics import fmean
+study = ROOT / 'result/MUSDP_importance_comparison_10/comparison_report'
+with (study / 'round_stability.csv').open() as f:
+    rounds = defaultdict(list)
+    for row in csv.DictReader(f):
+        rounds[row['dataset'],row['labeling']].append(row)
+with (study / 'dataset_stability.csv').open() as f:
+    reader = csv.DictReader(f)
+    fields = reader.fieldnames[2:]
+    rebuilt = []
+    for row in reader:
+        key = row['dataset'],row['labeling']
+        sample = rounds.pop(key)
+        if sorted(int(r['round']) for r in sample) != list(range(10)):
+            raise ValueError(key)
+        values = [fmean(float(r[k]) for r in sample if r[k]) for k in fields]
+        for k,v in zip(fields,values):
+            if not math.isclose(v,float(row[k]),abs_tol=1e-10,rel_tol=0):
+                raise ValueError((key,k,v,row[k]))
+        rebuilt.append([*key,*values])
+    if rounds:
+        raise ValueError('Missing historical stability rows')
+    save('importance_stability',reader.fieldnames,rebuilt)
+print('Verified historical importance means:',len(rebuilt),'rows')

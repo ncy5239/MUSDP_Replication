@@ -1,13 +1,13 @@
 # MUSDP replication | Group 5
 
-The final report uses [original_musdp_results.csv](reproduction/original_musdp_results.csv) as its primary evidence. The repository includes the raw release data, model code, saved observations, analysis scripts and a small numerical replay. The snapshot tag is **musdp-report-v1**.
+The final report uses [original_musdp_results.csv](reproduction/original_musdp_results.csv) as its primary evidence. The repository includes the raw release data, model code, saved observations, analysis scripts and a small numerical replay. The snapshot tag is **musdp-report-v1.1**.
 
 ## Rebuild the report without training
 
 Use Python 3.12. Run the following from a terminal with Git and Python on PATH. If you have the submission ZIP, extract it and run just the last command from its root. No package installation or network access is needed for the analysis.
 
 ~~~sh
-git clone --branch musdp-report-v1 --depth 1 https://github.com/ncy5239/MUSDP_Replication.git
+git clone --branch musdp-report-v1.1 --depth 1 https://github.com/ncy5239/MUSDP_Replication.git
 cd MUSDP_Replication
 python reproduction/report.py
 ~~~
@@ -23,6 +23,7 @@ Open the CSV tables in a spreadsheet and the SVG figures in a browser. The scrip
 | Performance by release | performance.svg | Both labels on common 0–1 axes for AUC, G-mean, Popt and Recall at 20% LOC |
 | Paired differences | differences.svg | Signed differences for the 20 shared releases |
 | Group baseline comparison | group_AUC.csv, group_G_mean.csv, group_Popt.csv, group_Recall20.csv | Independent reconstruction from result/all_methods/rounds.jsonl, checked against the four archived tables. Cells require 100 distinct seeds. |
+| Historical feature stability | importance_stability.csv | Mean of 10 saved round statistics per release and label, checked against all 56 rows of the archived dataset_stability.csv. The round column is the mean index (4.5). |
 | AEEEM comparison | aeeem_medians.csv | Per-system and method medians from reports/m3/aeeem_raw_results.csv, 100 rounds per cell |
 
 The primary file has 4,800 observations. Label 1 covers all 28 releases. Label 2 ends at jruby-1.5.0 and covers 20. Exclude jruby-1.7.0.preview1, all Lucene and all Wicket releases from paired analysis. No missing results are filled from the group experiment. The median of differences can differ from the difference of medians. AUC uses binary predictions. The recall_effort column is Recall@20% LOC and includes the first module reaching the budget. IFA follows the original one-based position convention.
@@ -62,10 +63,11 @@ The project builds on Li et al., *Unsupervised Software Defect Prediction throug
 
 - [Original demo](test/demo_MUSDP.py) reuses an array that labelCluster mutates across views. The original label 1 therefore follows the last view's orientation. Label 2 applies the smaller-cluster rule. Running the demo directly starts a large experiment and appends to existing results. Use the bounded check above for verification.
 - [Group runner](test/demo_all_methods.py) labels copies independently and votes for label 1. Its saved results include baseline methods and incomplete TCLP coverage. See [merge records](result/all_methods/README.md) for provenance. Never substitute these MUSDP columns for the primary CSV.
-- The separate 10-round importance study can be summarized without refitting using the command below after installing dependencies. The added_deleted_lines_summary.csv and feature_summary.csv files describe feature ranks. The historical archive contains the settings and raw importance values.
+- For an optional median-based reanalysis of the 10-round importance study, use the command below after installing dependencies. The current utility computes medians, so use importance_stability.csv above for the historical mean-based table. The added_deleted_lines_summary.csv and feature_summary.csv files describe feature ranks. The historical archive contains the settings and raw importance values.
 
 ~~~sh
 python utilities/compare_importance.py result/MUSDP_importance_comparison_10/importance.csv reproduction/build/importance
 ~~~
 
 [Experiment documentation](EXPERIMENTS.md) describes optional training runs, AEEEM tools and upstream academic-use terms. Some historical examples launch large jobs. The two reproduction commands above suffice for report generation and sample verification.
+
