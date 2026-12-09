@@ -29,12 +29,12 @@ effort for Popt and Recall@20%.
 - ChurnSet: the same rule, ranking by the sum of the 17 z-scored WCHU metrics.
 - CLA, CLAMI, TCL, TCLP and KMedoids: the repository's implementations for the
   original study, on all 61 metrics with the same settings as
-  `test/demo_all_methods.py` (percentile 50; 500 trees and 10-fold tuning for
+  `experiments/demo_all_methods.py` (percentile 50; 500 trees and 10-fold tuning for
   TCLP; standardized metrics for KMedoids, inspected defective first, then by
   smaller LOC).
 
 MUSDP results in this section come from Member 2's runner
-(`test/run_aeeem.py`), with its MUSDP logic unchanged, in three configurations: five views
+(`experiments/run_aeeem.py`), with its MUSDP logic unchanged, in three configurations: five views
 (MUSDP-5V), all metrics concatenated into one view (MUSDP-concat) and the
 churn view alone (MUSDP-churn).
 
@@ -178,6 +178,6 @@ reliable figure; the MUSDP results are preliminary runs of Member 2's code.
 - Ran the 100-round experiments for all ten baselines and the three MUSDP
   comparison configurations, and exported every round to
   `aeeem_raw_results.csv`. Found the `rank_measure` Series issue. Made
-  `test/run_aeeem.py` read the ARFF files through the loader and run on
+  `experiments/run_aeeem.py` read the ARFF files through the loader and run on
   macOS (it read CSV files the repository did not contain and needed the
   fork start method), with identical results.

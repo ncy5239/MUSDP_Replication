@@ -4,7 +4,7 @@ original 28 releases and compare the median Pd and Pf with the paper.
     python -m aeeem.comparison.validation.check_against_paper --reps 100
 
 paper_pd_pf.csv holds the per-release medians of Tables 5 (Pd) and 6 (Pf) of
-the online supplementary (online_supplementary/supplementary.pdf), the only
+the online supplementary (docs/online_supplementary/supplementary.pdf), the only
 per-release values the study publishes for these baselines. G-mean and AUC
 follow from Pd and Pf in each round (sqrt(Pd(1-Pf)) and (Pd+1-Pf)/2), so
 matching Pd and Pf checks the binary side of the pipeline end to end.

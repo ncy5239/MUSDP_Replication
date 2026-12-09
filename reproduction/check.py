@@ -10,15 +10,15 @@ from tempfile import TemporaryDirectory
 for key in ('OPENBLAS_NUM_THREADS', 'MKL_NUM_THREADS', 'OMP_NUM_THREADS', 'BLIS_NUM_THREADS'):
     os.environ[key] = '1'
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / 'test'))
+sys.path.insert(0, str(ROOT / 'experiments'))
 import demo_MUSDP as demo
 from demo_all_methods import run_all_methods
 
 sample = ['activemq-5.0.0', 'jruby-1.1']
 labels = ['label1', 'label2']
 here = Path(__file__).resolve().parent
-out = here / 'build'
-out.mkdir(exist_ok=True)
+out = ROOT / 'build' / 'verification'
+out.mkdir(parents=True, exist_ok=True)
 with (here / 'original_musdp_results.csv').open() as f:
     reader = csv.DictReader(f)
     metrics = reader.fieldnames[3:]
@@ -69,4 +69,4 @@ for source in ['original', 'group']:
     rows = [r for r in checks if r[0] == source]
     print(source, sum(r[-1] for r in rows), '/', len(rows), 'matched')
 if len({tuple(r[:5]) for r in checks}) != 136 or len(checks) != 136 or not all(r[-1] for r in checks):
-    sys.exit('Missing or different results. See reproduction/build/checks.csv')
+    sys.exit('Missing or different results. See build/verification/checks.csv')

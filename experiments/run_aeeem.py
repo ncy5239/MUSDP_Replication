@@ -2,7 +2,7 @@
 
 From the repository root:
 
-    python test/run_aeeem.py --reps 100 --output result/aeeem_musdp
+    python experiments/run_aeeem.py --reps 100 --output result/aeeem_musdp
 
 Reads data/AEEEM/*.arff through aeeem/loader.py. Works with both the fork
 (Linux) and spawn (macOS, Windows) start methods: the loaded systems are

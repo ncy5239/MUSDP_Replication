@@ -1,39 +1,17 @@
-# Introduction
-This code is an implementation of the paper, which is described in:
-*Zhiqiang Li, Hongyu Zhang, Xiao-Yuan Jing, Wangyang Yu, Yueyue Liu. 
-"Unsupervised Software Defect Prediction through Multi-view Clustering", 2025*. 
-It has published in the Journal of *IEEE Transactions on Reliability*.
+# Individual experiment runners
 
-# Project Structure
-This directory contains the following files:
-
-* algorihtms: a file folder contains the implementations of MUSDP and some baseline methods
-
-* data: there are 28 versions of 8 projects, and each project contains 65 software metrics
-
-* utilities: a file folder contains some utility functions
-
-* test: a file folder contains the main functions to run the MUSDP and the baseline methods
-
-* result: a file folder contains some detailed experimental results
-
-* supplementary: a file folder contains some supplementary results
-
-# Usage
-Please run demo_MUSDP to obtain the prediction resutls of our approaches.
-
-Our running environment is Python 3.10, Ubuntu 22.04 operating system.
+These are historical instructions for the implementation of Li et al., *Unsupervised Software Defect Prediction through Multi-view Clustering* (2025). Run commands from the repository root. The upstream environment was Python 3.10 on Ubuntu 22.04. See the [current pipeline](../README.md) for tested dependencies and safe defaults. Some standalone runners start large experiments or append to existing results.
 
 ## Paired feature-importance comparison
 
 From this `code` directory, run:
 
 ```powershell
-python .\test\demo_MUSDP_importance_comparison.py
+python .\experiments\demo_MUSDP_importance_comparison.py
 ```
 
 Dependencies: numpy, pandas, scipy, scikit-learn, and statsmodels.
-The default experiment uses 100 bootstrap rounds per dataset, base seed
+The default experiment uses 10 bootstrap rounds per dataset, base seed
 100 (derived separately for each round), and five permutations per feature.
 Mean replacement removes a selected feature's variation using its mean in
 the standardized evaluation sample. Both methods refit clustering with the
@@ -43,7 +21,7 @@ accuracy, averaged over repeats for permutation.
 A smaller initial run is:
 
 ```powershell
-python .\test\demo_MUSDP_importance_comparison.py --datasets activemq-5.0.0 --reps 2 --permutation-repeats 2 --output .\result\MUSDP_comparison_small
+python .\experiments\demo_MUSDP_importance_comparison.py --datasets activemq-5.0.0 --reps 2 --permutation-repeats 2 --output .\result\MUSDP_comparison_small
 ```
 
 The default output folder is `result/MUSDP_importance_comparison`. Choose a
@@ -106,8 +84,8 @@ If no selection retains both classes, it raises `CLAMISelectionError`.
 Run from the `code` directory (scripts also work from other directories):
 
 ```powershell
-python .\test\demo_CLA.py
-python .\test\demo_CLAMI.py
+python .\experiments\demo_CLA.py
+python .\experiments\demo_CLAMI.py
 ```
 
 Each demo evaluates all datasets for 100 bootstrap rounds by default.
@@ -178,8 +156,8 @@ TCLP's extra options match its algorithm options (except `n_jobs` and
 `return_details`). Run from the `code` directory:
 
 ```powershell
-python .\test\demo_TCL.py
-python .\test\demo_TCLP.py
+python .\experiments\demo_TCL.py
+python .\experiments\demo_TCLP.py
 ```
 
 Both demos default to all datasets and 100 rounds, with output in `result/TCL`
@@ -229,7 +207,7 @@ It does not search ranking features using true labels.
 From the `code` directory:
 
 ```powershell
-python .\test\demo_KMedoids.py
+python .\experiments\demo_KMedoids.py
 ```
 
 The demo exposes `run_(X, save_path, project_name, model_name, randseed,
@@ -248,7 +226,7 @@ Dependencies: numpy, pandas, scipy, scikit-learn.
 Run from the `code` directory:
 
 ```powershell
-python .\test\demo_all_methods.py
+python .\experiments\demo_all_methods.py
 ```
 
 Edit `save_path`, `Reps`, `datasets`, and `methods` in the script's `__main__`
@@ -263,7 +241,7 @@ expensive, particularly TCLP's cross-validation and the spectral methods.
 For a small initial run, call from the `code` directory:
 
 ```python
-from test.demo_all_methods import run_all_methods
+from experiments.demo_all_methods import run_all_methods
 
 tables = run_all_methods(
     save_path='result/all_methods_small',
@@ -322,7 +300,7 @@ addition to numpy, pandas, scipy, and scikit-learn.
 `aeeem/loader.py` reads the five AEEEM systems (EQ, JDT, LC, ML, PDE) straight
 from `data/AEEEM/*.arff`: 61 metrics, a 0/1 defect label and LOC
 (`ck_oo_numberOfLinesOfCode`). It defines the same five semantic views as
-`test/run_aeeem.py` (`ck_oo_`, `WCHU_`, `LDHH_`, `Cvs*`, `*BugsFoundUntil`) and
+`experiments/run_aeeem.py` (`ck_oo_`, `WCHU_`, `LDHH_`, `Cvs*`, `*BugsFoundUntil`) and
 checks that every metric falls in exactly one view.
 
 `aeeem/comparison/` holds the baselines, one shared evaluation and the runner:
@@ -334,7 +312,7 @@ checks that every metric falls in exactly one view.
 | ManualUp | Rank by LOC ascending (LOC + 1 when any LOC is 0); top floor(n/2) defective. |
 | Churn | Rank by `WCHU_numberOfLinesOfCode` descending, ties by larger LOC; top floor(n/2) defective. |
 | ChurnSet | Same, ranking by the sum of the 17 z-scored `WCHU_*` metrics. |
-| CLA, CLAMI, TCL, TCLP, KMedoids | The implementations in `algorithms/` on all 61 metrics, with the settings of `test/demo_all_methods.py`. KMedoids is inspected defective first, then by smaller LOC. |
+| CLA, CLAMI, TCL, TCLP, KMedoids | The implementations in `algorithms/` on all 61 metrics, with the settings of `experiments/demo_all_methods.py`. KMedoids is inspected defective first, then by smaller LOC. |
 
 Churn uses ManualDown's cut-off and tie order, so it differs from ManualDown
 only in the metric it ranks by. About half of the modules have zero churn,
@@ -355,7 +333,7 @@ From the repository root:
 python -m pytest aeeem/comparison/validation -q
 python -m aeeem.comparison.validation.check_against_paper --reps 100
 python -m aeeem.comparison.run_comparison --reps 100 --procs 8 --output result/aeeem_comparison
-python test/run_aeeem.py --reps 100 --output result/aeeem_musdp
+python experiments/run_aeeem.py --reps 100 --output result/aeeem_musdp
 python -m aeeem.comparison.summarize result/aeeem_comparison \
     --musdp result/aeeem_musdp/results_raw.csv --output result/aeeem_with_musdp
 ```
@@ -366,10 +344,10 @@ python -m aeeem.comparison.summarize result/aeeem_comparison \
 - `check_against_paper` runs SC, ManualDown and ManualUp through the same
   pipeline on the original 28 releases and compares median Pd and Pf with
   Tables 5 and 6 of the online supplementary (`paper_pd_pf.csv`).
-- `test/run_aeeem.py` (MUSDP Part) reads the ARFF files through
+- `experiments/run_aeeem.py` (MUSDP Part) reads the ARFF files through
   `aeeem/loader.py` and runs on macOS, Linux and Windows. `--configs`,
   `--systems` and `--procs` limit a run, e.g. `--configs full5 concat`.
-- The runner uses seed = round (0..reps-1), the same as `test/run_aeeem.py`,
+- The runner uses seed = round (0..reps-1), the same as `experiments/run_aeeem.py`,
   so every method, MUSDP included, is scored on the same evaluation sample in a
   round. `--procs` runs rounds in parallel (one BLAS thread per worker); TCLP
   dominates the run time. It writes `rounds.csv`, one table per measure (per-system medians and
@@ -377,7 +355,7 @@ python -m aeeem.comparison.summarize result/aeeem_comparison \
   (paired Wilcoxon signed-rank and Cliff's delta against ManualDown, and
   against `MUSDP_v1_full5` when MUSDP rounds are merged), `boxplots.png` and
   `raw_results.csv`.
-- `raw_results.csv` (a copy is in `reports/m3/aeeem_raw_results.csv`) has one
+- `raw_results.csv` (a copy is in `result/aeeem_raw_results.csv`) has one
   row per system, method and round: `system, method, round, seed, n_test,
   n_defective, G_mean, AUC, Popt, Recall20, Pd, Pf, AUC_score`. MUSDP rows are
   named `MUSDP_v1_<config>` / `MUSDP_v2_<config>`; the MUSDP runner does not

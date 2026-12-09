@@ -1,7 +1,7 @@
 """Load an AEEEM system as a feature matrix, defect labels, LOC and semantic views.
 
 The five views follow the metric families of D'Ambros et al. (2010) and match
-the prefixes used by the MUSDP Part runner (test/run_aeeem.py):
+the prefixes used by the MUSDP Part runner (experiments/run_aeeem.py):
 
     source       ck_oo_*            17 CK and object-oriented source metrics
     churn        WCHU_*             17 weighted churn of the source metrics

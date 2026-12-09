@@ -4,7 +4,7 @@ import sys
 import warnings
 from pathlib import Path
 
-# Direct script execution adds test/, rather than code/, to the import path.
+# Direct script execution adds experiments/, rather than code/, to the import path.
 CODE_DIR = Path(__file__).resolve().parents[1]
 if str(CODE_DIR) not in sys.path:
     sys.path.insert(0, str(CODE_DIR))

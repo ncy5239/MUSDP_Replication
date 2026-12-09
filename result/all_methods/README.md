@@ -37,7 +37,7 @@ are separate in `../MUSDP_importance_comparison_10/`.
 To resume missing TCLP rounds, run from `code/`:
 
 ```powershell
-python .\test\run_TCLP_original_to_completion.py
+python .\experiments\run_TCLP_original_to_completion.py
 ```
 
 The worker updates this directory directly and stores new batches under

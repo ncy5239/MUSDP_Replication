@@ -81,7 +81,7 @@ def churn_set(churn_view, loc):
 
 
 # Baselines implemented for the original study (algorithms/), applied to AEEEM
-# with the same settings as test/demo_all_methods.py.
+# with the same settings as experiments/demo_all_methods.py.
 
 def cla(features, percentile=50):
     """Nam and Kim (2015) CLA on all 61 metrics."""
@@ -108,7 +108,7 @@ def kmedoids(features, loc, seed, standardize=True, max_iter=100):
     """Yang et al. (2024) PAM k-medoids with ASFM labelling.
 
     Inspected defective first, then ascending LOC within both groups
-    (rank_modules), the convention test/demo_all_methods.py uses for it.
+    (rank_modules), the convention experiments/demo_all_methods.py uses for it.
     """
     label = np.asarray(KMedoids(features, random_state=seed, standardize=standardize,
                                 max_iter=max_iter), dtype=int)

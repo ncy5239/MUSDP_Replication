@@ -1,7 +1,7 @@
 """Resume the repository's original TCLP defaults over all datasets.
 
 Run from the code directory:
-    python test/run_TCLP_original_to_completion.py
+    python experiments/run_TCLP_original_to_completion.py
 
 This is a synchronous, locally run program. It never fabricates missing rounds.
 """
@@ -17,15 +17,15 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description='Resume 100 bootstrap attempts for TCLP per dataset using the repository original defaults.')
-    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1], help='Folder containing data/ and test/')
+    parser.add_argument('--repo', type=Path, default=Path(__file__).resolve().parents[1], help='Folder containing data/ and experiments/')
     args = parser.parse_args()
     repo = args.repo.resolve()
-    runner = repo/'test'/'demo_all_methods.py'
+    runner = repo/'experiments'/'demo_all_methods.py'
     data = repo/'data'
     result = repo/'result'/'all_methods'
     batches = result/'tclp_batches'
     if not runner.exists() or not data.exists():
-        raise SystemExit('Cannot locate repository test/demo_all_methods.py and data/. Supply --repo PATH')
+        raise SystemExit('Cannot locate repository experiments/demo_all_methods.py and data/. Supply --repo PATH')
     if not (result/'settings.json').exists() or not (result/'rounds.jsonl').exists():
         raise SystemExit('Cannot locate canonical results in '+str(result))
     batches.mkdir(exist_ok=True)

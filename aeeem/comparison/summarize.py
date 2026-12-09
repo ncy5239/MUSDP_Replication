@@ -8,7 +8,7 @@ the MUSDP runner does not record; n_defective comes from the shared sample.
     python -m aeeem.comparison.summarize result/aeeem_comparison \
         --musdp result/aeeem_musdp/results_raw.csv --output result/aeeem_with_musdp
 
---musdp merges the MUSDP Part runner's results_raw.csv (test/run_aeeem.py).
+--musdp merges the MUSDP Part runner's results_raw.csv (experiments/run_aeeem.py).
 Its label1/label2 become MUSDP_v1/MUSDP_v2, one method per view configuration,
 paired with the baselines by system and round (both use seed = round).
 """
