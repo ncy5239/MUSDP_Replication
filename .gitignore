@@ -5,3 +5,6 @@ Thumbs.db
 
 **/smoke_result/
 *.pyc
+
+/reproduction/build/
+/.venv/
